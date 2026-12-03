@@ -82,15 +82,15 @@ android {
     productFlavors {
         // used for f-droid
         create("generic") {
-            applicationId = "com.nextcloud.talk2"
+            applicationId = "vip.hailua.talk"
             dimension = "default"
         }
         create("gplay") {
-            applicationId = "com.nextcloud.talk2"
+            applicationId = "vip.hailua.talk"
             dimension = "default"
         }
         create("qa") {
-            applicationId = "com.nextcloud.talk2.qa"
+            applicationId = "vip.hailua.talk.qa"
             dimension = "default"
             versionCode = 1
             versionName = "1"

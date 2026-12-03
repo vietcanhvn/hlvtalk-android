@@ -37,7 +37,7 @@ object ApiUtils {
 
     @JvmStatic
     val userAgent = "Mozilla/5.0 (Android) Nextcloud-Talk v"
-        get() = field + BuildConfig.VERSION_NAME
+        get() = field + "25.0.2" // upstream Talk version: server blocks old client versions (HLVTalk 1.x looked too old)
 
     private const val DEFAULT_LOGIN_PRODUCT_NAME = "Nextcloud Talk"
 

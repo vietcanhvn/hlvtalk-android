@@ -1027,7 +1027,6 @@ class ConversationsListActivity : BaseActivity() {
 
         val notificationPermissionNotGranted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             !platformPermissionUtil.isPostNotificationsPermissionGranted()
-        val batteryOptimizationNotIgnored = !PowerManagerUtils().isIgnoringBatteryOptimizations()
         val fullScreenIntentNotGranted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
             !getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
 
@@ -1037,8 +1036,8 @@ class ConversationsListActivity : BaseActivity() {
         val serverNotificationAppInstalled =
             currentUser?.capabilities?.notificationsCapability?.features?.isNotEmpty() == true
 
+        // HLV: battery optimization is not needed with FCM high-priority push, so don't nag users about it
         val settingsOfUserAreWrong = notificationPermissionNotGranted ||
-            batteryOptimizationNotIgnored ||
             fullScreenIntentNotGranted ||
             messagesChannelNotEnabled ||
             callsChannelNotEnabled ||
